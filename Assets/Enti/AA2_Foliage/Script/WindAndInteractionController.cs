@@ -9,7 +9,7 @@ public class WindAndInteractionController : MonoBehaviour
     [Range(0f, 5f)] public float windSpeed = 1.0f;
     [Range(0.01f, 2f)] public float windTurbulence = 0.15f;
 
-    [Header("Interacción con Esfera")]
+    [Header("Interacciï¿½n con Esfera")]
     public Transform interactionSphere;
     [Range(0f, 5f)] public float interactionStrength = 1.5f;
     [Range(0.1f, 10f)] public float interactionRadius = 2.0f;
@@ -38,14 +38,14 @@ public class WindAndInteractionController : MonoBehaviour
 
     void Update()
     {
-        // 1. Enviar variables globales de viento
+
         Vector2 dir = windDirection.sqrMagnitude > 0.0001f ? windDirection.normalized : Vector2.right;
         Shader.SetGlobalFloat(WindStrengthID, windStrength);
         Shader.SetGlobalVector(WindDirectionID, new Vector4(dir.x, 0f, dir.y, 0f));
         Shader.SetGlobalFloat(WindSpeedID, windSpeed);
         Shader.SetGlobalFloat(WindTurbulenceID, windTurbulence);
 
-        // 2. Enviar posición, radio y fuerza con recuperación al detenerse
+       
         if (interactionSphere != null)
         {
             if (!_initialized)
@@ -59,12 +59,10 @@ public class WindAndInteractionController : MonoBehaviour
 
             if (movedDistance > 0.0005f)
             {
-                // Al moverse la esfera, la fuerza de empuje está al 100%
                 _currentInteractionWeight = 1f;
             }
             else
             {
-                // Si la esfera no se mueve, la hierba se recupera en recoveryTime segundos
                 _currentInteractionWeight = Mathf.MoveTowards(
                     _currentInteractionWeight,
                     0f,
@@ -84,7 +82,6 @@ public class WindAndInteractionController : MonoBehaviour
         }
     }
 
-    // Muestra una esfera amarilla de guía en la escena para ver el radio
     void OnDrawGizmosSelected()
     {
         if (interactionSphere != null)
